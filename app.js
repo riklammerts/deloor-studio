@@ -116,11 +116,11 @@
           if (!res.ok) throw new Error('bad response');
           form.reset();
           status.setAttribute('data-state', 'ok');
-          status.textContent = 'Dank u — wij reageren binnen 24 uur.';
+          status.textContent = 'Dank je, je hoort binnen 24 uur van me.';
         })
         .catch(function () {
           status.setAttribute('data-state', 'error');
-          status.textContent = 'Er ging iets mis. Mail ons via hello@deloor.studio.';
+          status.textContent = 'Er ging iets mis. Mail me via hello@deloor.studio.';
         })
         .finally(function () {
           if (btn) btn.disabled = false;
