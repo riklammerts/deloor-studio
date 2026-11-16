@@ -12,11 +12,12 @@
   --bg-lift:   #FDFAF5;   /* bijna wit */
   --bg-card:   #EDE7DC;   /* fotokaart achtergrond */
   --ink:       #18140F;
-  --ink-mid:   rgba(24,20,15,.52);
+  --ink-mid:   rgba(24,20,15,.66);   /* 5,6:1 op perkament (was .52 = 3,6:1) */
   --ink-soft:  rgba(24,20,15,.28);
   --ink-xsoft: rgba(24,20,15,.14);
   --rule:      rgba(24,20,15,.09);
-  --accent:    #B87E60;
+  --accent:    #B87E60;              /* koper: voor donkere vlakken (5,8:1) */
+  --accent-ink:#8F5C40;              /* koper voor lichte vlakken (4,9:1) */
 
   --dark:      #0D0A07;
   --dark-alt:  #141009;
@@ -908,7 +909,7 @@ body.menu-open { overflow: hidden; }
 }
 .contact-note {
   font: 300 .82rem/1.65 var(--sans);
-  color: var(--ink-soft); max-width: 36ch;
+  color: var(--ink-mid); max-width: 36ch;
 }
 
 /* Formulier */
@@ -1000,7 +1001,7 @@ body.menu-open { overflow: hidden; }
 }
 .footer-bottom span {
   font: 300 .62rem/1 var(--sans);
-  letter-spacing: .08em; color: var(--cream-soft);
+  letter-spacing: .08em; color: var(--cream-mid);
 }
 .footer-legal a { color: var(--cream-mid); transition: color .2s; }
 .footer-legal a:hover { color: var(--cream); }
@@ -1276,4 +1277,12 @@ body.menu-open { overflow: hidden; }
 }
 @media (max-width: 540px) {
   .stat-val { font-size: clamp(4.5rem, 28vw, 7rem); }
+}
+
+/* ════════════════════════════════════════════════════════════
+   CONTRAST — koper op lichte vlakken een tint donkerder,
+   zodat cursieve kopdelen en kleine labels leesbaar blijven.
+   ════════════════════════════════════════════════════════════ */
+.work, .process, .services, .contact, .about, .legal {
+  --accent: var(--accent-ink);
 }
