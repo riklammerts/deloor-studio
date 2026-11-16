@@ -95,6 +95,22 @@
     vids.forEach(function (v) { vio.observe(v); });
   }
 
+  /* ── Hero: montage, mobiel of desktop ── */
+  var hero = document.getElementById('hero-video');
+  if (hero) {
+    var mobile = window.matchMedia('(max-width: 767px), (orientation: portrait)').matches;
+    if (mobile && hero.dataset.posterMobile) hero.poster = hero.dataset.posterMobile;
+    if (!reduced) {
+      hero.src = mobile ? hero.dataset.srcMobile : hero.dataset.srcDesktop;
+      hero.preload = 'auto';
+      var hp = hero.play();
+      if (hp && hp.catch) hp.catch(function () { /* poster blijft staan */ });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) hero.pause(); else hero.play().catch(function () {});
+      });
+    }
+  }
+
   /* ── Contactformulier ── */
   var form   = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
