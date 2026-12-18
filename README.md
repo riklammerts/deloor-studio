@@ -1,74 +1,82 @@
-# De Loor Studio
+# De Loor Studio: nieuwe website (preview)
 
-Website voor **De Loor Studio** — film, fotografie en dronebeeld voor luxe verblijven:
-alpine resorts, luxe glamping, chalets en fine dining, in Nederland en de Alpen.
+Statische website in HTML, CSS en vanilla JavaScript. Er zijn geen frameworks en geen buildstap op Netlify nodig.
 
-Positionering, tone of voice, kleur en typografie volgen het brandingplan
-(`Documenten Branding/De_Loor_Studio_Brandingplan.pdf`).
+- **Preview:** https://deloor-studio-preview.netlify.app (afgeschermd met `noindex`)
+- **Huidige live site:** https://deloor.studio. Daaraan is niets veranderd.
 
-## Stack
+## Merk en art direction: "Eén lijn"
 
-Statische site, geen build-stap en geen dependencies.
+- **Positionering:** De Loor Studio is een onafhankelijke creative & digital studio. Eén maker voor beeld, merk, web en groei.
+- **Kernzin:** *Van eerste beeld tot laatste klik.* De werkrichting was "One creative partner, from brand to digital experience". Die is uitgewerkt tot een Nederlandse zin die beide uitersten van de studio benoemt: de camera en de klik.
+- **Motief:** het hoekkader. Het is de zoeker van de camera én het selectiekader van een designtool. Het komt terug in de hero (film en web wisselen elkaar af in dezelfde zoeker), met tijdcode en REC/LIVE.
+- **De lijn:** de vier disciplines staan op één doorlopende lijn, die meevult met het scrollen.
+- **Typografie:**
+  - Familjen Grotesk voor de koppen.
+  - DM Sans voor de lopende tekst. Dat is hetzelfde lettertype als in de Instagram-carrousels.
+  - Newsreader Italic voor accenten. Dit sluit aan op de cursieve koperkleurige kop van de oude site.
+  - DM Mono voor metadata.
+- **Kleur:**
+  - Warm zwart `#0e0b09`, sluit aan op de oude `#0D0A07`.
+  - Papier `#efe8df`.
+  - Koper `#c8835a`, afgeleid van de "Costa Warm"-grade.
+
+### Referenties
+
+| Referentie | Wat ik eruit haalde |
+|---|---|
+| **Simon Holm Larsen** (simonholm.studio, Awwwards SOTD 2026) | Soloontwerper die zich niet groter voordoet: contactgegevens en lokale tijd in de header, projecten genummerd (01), grote projectnamen over beeld. |
+| **Obys Agency** (obys.agency, Awwwards SOTD 2026) | Elk project gelabeld met branche én ingezette disciplines. Dat maakt het "geïntegreerde" zichtbaar. Hier gebruikt in de case-meta en de werkindex. |
+| **Partizan** (partizan.com, Awwwards SOTD 2026) | Een filmisch, beeldgedreven werkoverzicht met korte creditregels per productie. Hier vertaald naar het asymmetrische werkraster op de homepage. |
+
+Het zijn inspiratiebronnen, geen templates. Er is geen layout, code of beeld overgenomen.
+
+## Structuur
 
 ```
-index.html                    homepage
-styles.css                    huisstijl + alle componenten
-app.js                        i18n, reveals, filter, video, formulier
-work/das-kaiserblick.html     case study — Ellmau, Tirol (AT)
-work/natterer-see.html        case study — Natters, Tirol (AT)
-work/le-sorelline.html        case study — Eindhoven (NL)
-assets/img/*.webp             beeld, web-geoptimaliseerd
-assets/video/*.mp4            drie verticale loops (±1,8 MB per stuk)
+/                 Home
+/diensten/        4 disciplines + tarieven (#tarieven, #startshoot)
+/werk/            Index van alle projecten, met filters
+/werk/<case>/     Cases: le-sorelline, das-kaiserblick, qualithai, taartlab, stilte
+/over/            Over de studio, werkwijze, gereedschap
+/contact/         Contact; het formulier stelt een WhatsApp- of e-mailbericht op
+/404.html
+css/style.css     Alle stijlen
+js/main.js        Alle interactie (geen afhankelijkheden)
+tools/build.py    Genereert alle pagina's (header, footer en content op één plek)
 ```
 
-## Huisstijl
+## Aanpassen
 
-| Rol | Kleur | Hex |
-|-----|-------|-----|
-| Basis donker | Diepe inkt | `#1B1B18` |
-| Basis licht | Warme crème | `#F4EEE3` |
-| Accent | Brass gold | `#9C7A3C` |
-| Accent koel | Dennengroen | `#3B4A3C` |
+1. Teksten, projecten en cases staan in `tools/build.py`. Projecten staan in de lijst `PROJECTS`, cases in `CASES`.
+2. Bouw opnieuw met `python3 tools/build.py`.
+3. Een nieuw project zet je in `PROJECTS`. Het komt dan vanzelf in de werkindex. Geef het een `slug` en een entry in `CASES` als het een eigen casepagina moet krijgen.
+4. De status kan `done` (Afgerond), `live` (Lopend) of `dev` (In development) zijn.
 
-Vuistregel uit het brandingplan: ±90% inkt en crème, goud is een accent en nooit een vlak.
+## Publiceren
 
-Typografie: **Cormorant Garamond** (display) + **Inter** (lopende tekst), via Google Fonts.
+- **Preview:** het Netlify-project `deloor-studio-preview`. Uploaden kan met de Netlify CLI (`netlify deploy --prod`) of via de Netlify-koppeling.
+- **Livegang op deloor.studio:** alleen na je akkoord. De huidige site draait via Cloud86/Plesk.
 
-## Taal
+### Status livegang (18-12-2026)
+- Beelden en video's staan nu in het project zelf (`assets/img/site`, `assets/video`). Ze zijn overgenomen uit de GitHub-repository `riklammerts/deloor-studio`. De film van Le Sorelline (41 MB) is vervangen door de korte loop.
+- Voorwaarden en privacy zijn overgezet naar de nieuwe huisstijl (bron: `tools/legal/`).
+- Noindex is uit `netlify.toml` gehaald.
+- `CNAME` (www.deloor.studio) en `.nojekyll` staan klaar voor GitHub Pages.
+- Nog te doen na livegang: analytics plaatsen en `sitemap.xml` indienen in Google Search Console.
 
-Nederlands is standaard, met een NL/EN-schakelaar in de navigatie. De Engelse teksten
-staan in het `EN`-object bovenaan `app.js`; het Nederlands staat in de HTML zelf.
-Voorkeur wordt bewaard in `localStorage` (`dl-lang`).
+### URL's
 
-Nieuwe tekst toevoegen: geef het element `data-i18n="sleutel"` (of `data-i18n-html`
-voor tekst met opmaak, `data-i18n-ph` voor een placeholder) en zet de Engelse variant
-onder dezelfde sleutel in `app.js`.
+De oude site had één pagina met ankers. Die blijven werken:
 
-## Beeld vervangen
+- `/#werk` en `/#contact` bestaan nog op de homepage.
+- `/#startshoot` en `/#tarieven` sturen door naar `/diensten/`.
+- `/tarieven` en `/startshoot` hebben een 301-redirect in `netlify.toml`.
 
-Alle beelden zijn WebP en worden geleverd op één of twee breedtes (`naam.webp` en
-`naam-900.webp`). Vervangen betekent: bestand met dezelfde naam overschrijven, of de
-`src`/`srcset` in de HTML aanpassen. Houd `width` en `height` op het element gelijk aan
-de echte afmetingen, anders springt de pagina tijdens het laden.
+## Eerlijkheid in de content
 
-De verticale loops zijn 6 seconden, zonder geluid, en laden pas wanneer ze in beeld
-komen. Ze starten niet automatisch bij `prefers-reduced-motion`; dan verschijnen
-de bedieningsknoppen.
-
-## Contactformulier
-
-Verstuurt via [Formspree](https://formspree.io/) (`https://formspree.io/f/xzdqoegp`),
-asynchroon met een statusmelding onder het formulier. Inzendingen komen binnen op
-`hello@deloor.studio`. Zonder JavaScript werkt het formulier als gewone POST.
-
-## Lokaal bekijken
-
-```bash
-python3 -m http.server 4321
-```
-
-Daarna: <http://localhost:4321>
-
-## Deployment
-
-Wordt gehost via Cloud86 op `deloor.studio`. De `main`-branch is de bron.
+- Er zijn geen klanten, resultaten, awards of teamleden verzonnen.
+- De citaten komen van menukaart.deloor.studio.
+- Status per project: Afgerond, Lopend of In development.
+- **Bevestigd door Rik (18-12):** e-mail en loyalty horen bij Le Sorelline en nu ook bij Taartlab; vestigingsplaats Oosterhout; opleiding Communication and Multimedia Design.
+- **Nog open:** jaartallen van Le Jadis, Stella Suites, Dopharma en Schoonheid in Stijl (nu weggelaten) en het portret op de Over-pagina (volgt).
