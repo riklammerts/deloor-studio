@@ -30,9 +30,16 @@
       mb.setAttribute('aria-expanded', open);
       mb.querySelector('b').textContent = open ? 'Sluit' : 'Menu';
     };
-    mb.addEventListener('click', () => toggle(!root.classList.contains('menu-open')));
+    mb.addEventListener('click', () => { const o = !root.classList.contains('menu-open'); toggle(o); if (o) { const f = d.querySelector('.drawer a'); if (f) setTimeout(() => f.focus(), 60); } });
     d.querySelectorAll('.drawer a').forEach(a => a.addEventListener('click', () => toggle(false)));
-    addEventListener('keydown', e => e.key === 'Escape' && toggle(false));
+    addEventListener('keydown', e => {
+      if (!root.classList.contains('menu-open')) return;
+      if (e.key === 'Escape') { toggle(false); mb.focus(); return; }
+      if (e.key === 'Tab') { /* focus blijft in het open menu */
+        const f = [mb, ...d.querySelectorAll('.drawer a')].filter(x => x.offsetParent !== null), i = f.indexOf(d.activeElement);
+        e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    });
   }
 
   /* Reveal bij scrollen */
