@@ -144,16 +144,16 @@ CTA = f'''<section class="cta">
 # Projecten (één bron voor home, index en casepagina's)
 # status: done | live (lopend) | dev (in ontwikkeling)
 # ---------------------------------------------------------------------------
-STATUS = {"done": "Afgerond", "live": "Lopend", "dev": "In development"}
+STATUS = {"done": "Afgerond", "live": "Lopend", "dev": "In development", "concept": "Concept"}
 PROJECTS = [
     dict(slug="le-sorelline", name="Le Sorelline", sub="lunchroom", place="Eindhoven", year="2026", status="live",
-         disc=["Film", "Fotografie", "Social content", "Menukaart", "E-mail", "Loyalty"], f="content web groei", img=IMG + "lesorelline-a2.jpg", case=True),
+         disc=["Film", "Fotografie", "Social content", "Menukaart", "Website", "E-mail", "Loyalty"], f="content web groei", img=IMG + "lesorelline-a2.jpg", case=True),
     dict(slug="das-kaiserblick", name="Das Kaiserblick", sub="hotel", place="Ellmau, Tirol", year="2026", status="done",
          disc=["Film", "Fotografie", "Drone"], f="content", img=IMG + "kaiserblick-terrace.webp", case=True),
     dict(slug="qualithai", name="QualiThai", sub="afhaal", place="Oosterhout", year="2026", status="done",
          disc=["Digitale menukaart", "Web"], f="web", img="/assets/img/work/qualithai-menu.webp", case=True),
     dict(slug="taartlab", name="Taartlab", sub="eigen merk", place="Eindhoven & Oosterhout", year="2026", status="live",
-         disc=["Merk", "Website", "Fotografie", "E-mail", "Loyalty"], f="merk web groei content", img="/assets/img/work/taartlab-site.webp", case=True),
+         disc=["Merk", "Website", "Bestelsysteem", "Stempelkaart", "E-mail", "Fotografie"], f="merk web groei content", img="/assets/img/work/taartlab-site-2.webp", case=True),
     dict(slug="stilte", name="Stilte", sub="app", place="Eigen product", year="2026", status="dev",
          disc=["Applicatie", "Product", "UX"], f="web", img="/assets/img/work/stilte-app.webp", case=True),
     dict(slug=None, name="Skyview Chalet", sub="chalet", place="Toblacher See, Zuid-Tirol", year="2026", status="done",
@@ -168,8 +168,10 @@ PROJECTS = [
          disc=["Fotografie", "Film"], f="content", img=""),
     dict(slug=None, name="Dopharma France", sub="bedrijfsproductie", place="Frankrijk", year="", status="done",
          disc=["Fotografie", "Video"], f="content", img=""),
-    dict(slug=None, name="Schoonheid in Stijl", sub="salon", place="Oosterhout", year="", status="done",
-         disc=["Website", "Digitale prijslijst", "Hosting"], f="web", img="", url="https://www.schoonheidinstijl.nl"),
+    dict(slug="schoonheid-in-stijl", name="Schoonheid in Stijl", sub="salon", place="Oosterhout", year="2026", status="done",
+         disc=["Website", "Prijslijst", "SEO", "Hosting"], f="web", img="/assets/img/work/schoonheid-site.webp", case=True),
+    dict(slug=None, name="Fe-Male Value", sub="executive placement", place="Naarden", year="2026", status="concept",
+         disc=["Website", "Art direction"], f="web merk dev", img="/assets/img/work/fe-male-value-concept.webp"),
     dict(slug=None, name="Menukaart-service", sub="eigen product", place="Horeca & salons", year="2026", status="live",
          disc=["Product", "Web", "Abonnement"], f="web groei", img="/assets/img/work/menukaart-service.webp", url="https://menukaart.deloor.studio"),
 ]
@@ -184,7 +186,8 @@ def home():
       <div class="slide" data-mode="Film" data-cap="Le Sorelline · brand film"><video src="{VID}sorelline-loop.mp4" muted playsinline loop preload="none" aria-hidden="true"></video></div>
       <div class="slide web" data-mode="Live" data-cap="QualiThai · digitale menukaart"><img src="/assets/img/work/qualithai-menu.webp" alt="" loading="lazy"></div>
       <div class="slide" data-mode="Film" data-cap="Natterer See · Tirol"><video src="{VID}natterersee-loop.mp4" muted playsinline loop preload="none" aria-hidden="true"></video></div>
-      <div class="slide web" data-mode="Live" data-cap="Taartlab · eigen merk"><img src="/assets/img/work/taartlab-site.webp" alt="" loading="lazy"></div>'''
+      <div class="slide web" data-mode="Live" data-cap="Schoonheid in Stijl · nieuwe website"><img src="/assets/img/work/schoonheid-site.webp" alt="" loading="lazy"></div>
+      <div class="slide web" data-mode="Live" data-cap="Taartlab · eigen merk"><img src="/assets/img/work/taartlab-site-2.webp" alt="" loading="lazy"></div>'''
 
     def case_card(p, blurb, media):
         badge = f'<span class="badge{" dev" if p["status"]=="dev" else ""}">{STATUS[p["status"]]}</span>'
@@ -200,14 +203,16 @@ def home():
     </a>'''
     P = {p["slug"]: p for p in PROJECTS if p.get("slug")}
     cases = "".join([
-        case_card(P["le-sorelline"], "Film en foto voor Instagram, een tweetalige menukaart met eigen beeld, en een ledenclub met geautomatiseerde e-mails die gasten laat terugkomen. Eén lunchroom, vier disciplines.",
+        case_card(P["le-sorelline"], "Film en foto voor Instagram, een tweetalige menukaart met eigen beeld, een ledenclub met geautomatiseerde e-mails, en nu een nieuwe website die de dag aan de bar volgt.",
                   ("", f'<img src="{IMG}lesorelline-a2.jpg" alt="Interieur van Le Sorelline: tafels aan het raam in de middagzon" loading="lazy" style="object-position:50% 62%">')),
         case_card(P["das-kaiserblick"], "Cinematografische film, interieurbeelden en drone voor een vijfsterren alpine resort in het Kaisergebirge.",
                   ("", f'<video src="{VID}kaiserblick-loop.mp4" muted playsinline loop autoplay preload="none" aria-label="Fragment uit de film voor Das Kaiserblick"></video>')),
         case_card(P["qualithai"], "Van één doorlopende lijst naar een kaart met categorieën, zoeken, labels voor pittigheid en de actuele openingstijden.",
                   ("web", '<img src="/assets/img/work/qualithai-menu.webp" alt="De digitale menukaart van QualiThai op een telefoon" loading="lazy">')),
-        case_card(P["taartlab"], "Mijn eigen merk als proeftuin: naam, website, fotografie, Instagram, en hetzelfde e-mail- en loyaltysysteem als bij Le Sorelline.",
-                  ("web", '<img src="/assets/img/work/taartlab-site.webp" alt="De website van Taartlab op een telefoon" loading="lazy">')),
+        case_card(P["taartlab"], "Mijn eigen merk als proeftuin. Een website die de taart laat proeven, een eigen bestelsysteem, en een digitale stempelkaart die klanten laat terugkomen en doorsturen.",
+                  ("web", '<img src="/assets/img/work/taartlab-site-2.webp" alt="De website van Taartlab op een telefoon" loading="lazy">')),
+        case_card(P["schoonheid-in-stijl"], "Van een WordPress-site met 28 pagina's en plugins die steeds stukgingen naar één heldere site: alle behandelingen met duur en prijs, een afspraak via WhatsApp, en niets meer om bij te houden.",
+                  ("web sis", '<img src="/assets/img/work/schoonheid-site.webp" alt="De nieuwe website van Schoonheid in Stijl op een telefoon" loading="lazy">')),
         case_card(P["stilte"], "Een app die mensen helpt overbelasting voor te zijn, en coaches hun werkboeken interactief laat maken. Nu in ontwikkeling.",
                   ("web stilte", '<img src="/assets/img/work/stilte-app.webp" alt="Startscherm van de Stilte-app in ontwikkeling: Goedenavond, en verder waar je gebleven was" loading="lazy">')),
     ])
@@ -304,7 +309,7 @@ def home():
   <div class="wrap">
     <div class="sec-head">
       <div><p class="mono mute tag rv">Geselecteerd werk</p>{h(["Waar beeld en", 'code <span class="it">samenkomen.</span>'], cls="d2", tag="h2")}</div>
-      <p class="lead mute rv">Hotels in de Alpen, een lunchroom in Eindhoven, een afhaalrestaurant in Oosterhout en een paar eigen projecten. Afgerond werk, lopend werk en wat nog in ontwikkeling is: eerlijk gemarkeerd.</p>
+      <p class="lead mute rv">Hotels in de Alpen, een lunchroom in Eindhoven, een afhaalrestaurant en een salon in Oosterhout, en een paar eigen projecten. Afgerond werk, lopend werk en wat nog in ontwikkeling is: eerlijk gemarkeerd.</p>
     </div>
     <div class="cases">{cases}</div>
     <p class="rv" style="margin-top:72px"><a class="btn ghost" href="/werk/">Alle projecten {ARROW}</a></p>
@@ -469,16 +474,17 @@ def werk():
 CASES = {
  "le-sorelline": dict(
    title=["Le Sorelline."], kicker="Italiaanse lunchroom · Eindhoven",
-   meta=[("Opdrachtgever", "Le Sorelline"), ("Plaats", "Eindhoven"), ("Disciplines", "Film, foto, social, menukaart, e-mail, loyalty"), ("Jaar", "2026"), ("Status", "Lopend")],
+   meta=[("Opdrachtgever", "Le Sorelline"), ("Plaats", "Eindhoven"), ("Disciplines", "Film, foto, social, menukaart, website, e-mail, loyalty"), ("Jaar", "2026"), ("Status", "Lopend")],
    cover=("img", IMG + "lesorelline-a2.jpg", "Interieur van Le Sorelline: tafels aan het raam in de middagzon"),
    blocks=[
      ("De opdracht", "Een Italiaanse lunchroom en delicatessenzaak in het centrum van Eindhoven. Voor Le Sorelline maak ik het beeld: een brand film, interieur- en productfotografie en korte video's voor Instagram. Daarnaast de digitale kant: de menukaart, een knop op hun website en een ledenclub met e-mailmarketing."),
      ("De aanpak", "Omdat ik zowel het beeld maak als de digitale kant bouw, kon het één geheel worden. De foto's van de schiacciata en de dolci staan in de menukaart; dezelfde stijl loopt door in de reels."),
      ("Klantbinding", "In de menukaart staat een winactie: ‘Win een jaar lang gratis koffie’. Daaraan is een e-mailtool gekoppeld. Wie meedoet, komt via geautomatiseerde flows in de ledenclub van de lunchroom, en vaste e-mails zorgen dat leden terugkomen. Zo wordt een eenmalige bezoeker een vaste gast."),
+     ("De nieuwe website", "Als laatste stap een nieuwe website: ‘Il banco’. De site volgt een dag aan de bar, van de eerste koffie tot de spritz, met mijn foto's groot in beeld. Bovenaan staat of de lunchroom nu open is, en de cadeaubon is met één tik te vinden. Het ontwerp is klaar; de site gaat binnenkort live."),
    ],
-   done=[("Brand film en verticale video's voor Instagram", True), ("Interieur- en productfotografie", True), ("Digitale menukaart in het Nederlands en Engels, met eigen foto's en Mijn selectie", True), ("Zwevende knop op hun WordPress-site: ‘Reserveren vanaf 6 personen’", True), ("Winactie in de kaart: ‘Win een jaar lang gratis koffie’", True), ("E-mailtool gekoppeld aan de winactie", True), ("Ledenclub met geautomatiseerde flows: van deelnemer naar lid", True), ("Retentie-e-mails die leden laten terugkomen", True)],
+   done=[("Brand film en verticale video's voor Instagram", True), ("Interieur- en productfotografie", True), ("Digitale menukaart in het Nederlands en Engels, met eigen foto's en Mijn selectie", True), ("Zwevende knop op hun WordPress-site: ‘Reserveren vanaf 6 personen’", True), ("Winactie in de kaart: ‘Win een jaar lang gratis koffie’", True), ("E-mailtool gekoppeld aan de winactie", True), ("Ledenclub met geautomatiseerde flows: van deelnemer naar lid", True), ("Retentie-e-mails die leden laten terugkomen", True), ("Nieuwe website met live open/dicht-status en cadeaubon", "livegang volgt")],
    links=[("Bekijk de menukaart", "https://menu.lesorelline.nl/")],
-   gallery=[(IMG + "lesorelline-a3.jpg", "Tafel en stoel bij het raam van Le Sorelline", "wide"), (IMG + "lesorelline-food.jpg", "Schiacciata bij Le Sorelline", ""), (IMG + "lesorelline-a5.jpg", "Medewerker van Le Sorelline met twee schiacciata", ""), (IMG + "lesorelline-a1.jpg", "Cappuccino bij Le Sorelline", ""), ("/assets/img/work/lesorelline-menu.webp", "De menukaart op een telefoon", "")],
+   gallery=[(IMG + "lesorelline-a3.jpg", "Tafel en stoel bij het raam van Le Sorelline", "wide"), (IMG + "lesorelline-food.jpg", "Schiacciata bij Le Sorelline", ""), (IMG + "lesorelline-a5.jpg", "Medewerker van Le Sorelline met twee schiacciata", ""), ("/assets/img/work/lesorelline-site.webp", "Ontwerp van de nieuwe website van Le Sorelline op een telefoon", ""), ("/assets/img/work/lesorelline-menu.webp", "De menukaart op een telefoon", "")],
    quote=("Onze broodjes waren altijd al Italiaans, nu is onze kaart ook internationaal. Buitenlandse gasten scannen de QR-code, tikken op EN en weten meteen wat ze bestellen.", "Laura Overwater, eigenaresse"),
    nxt="das-kaiserblick"),
  "das-kaiserblick": dict(
@@ -507,15 +513,29 @@ CASES = {
    quote=("Gasten zoeken nu zelf op hun telefoon wat ze willen. Aan de toonbank hoef ik veel minder uit te leggen. Ziet er goed uit, en alles is heel duidelijk.", "Dennis Schroders, eigenaar"),
    nxt="taartlab"),
  "taartlab": dict(
-   title=["Taartlab."], kicker="Eigen merk · appeltaart uit de vriezer",
-   meta=[("Opdrachtgever", "Eigen project"), ("Plaats", "Eindhoven & Oosterhout"), ("Disciplines", "Merk, website, foto, e-mail, loyalty"), ("Jaar", "2026"), ("Status", "Lopend")],
-   cover=("web", ["/assets/img/work/taartlab-site.webp"], "De website van Taartlab"),
+   title=["Taartlab."], kicker="Eigen merk · appeltaart voor in je vriezer",
+   meta=[("Opdrachtgever", "Eigen project"), ("Plaats", "Eindhoven, Oosterhout, Breda"), ("Disciplines", "Merk, website, bestelsysteem, loyalty, foto"), ("Jaar", "2026"), ("Status", "Lopend")],
+   cover=("web", ["/assets/img/work/taartlab-site-2.webp"], "De website van Taartlab op een telefoon"),
    blocks=[
-     ("Waarom een eigen merk", "Taartlab is mijn proeftuin. Een klein merk waarmee ik alles zelf doorloop wat ik ook voor klanten doe: de naam en de toon, de website, de foto's, Instagram en een mailinglijst. Wat werkt, neem ik mee naar opdrachtgevers."),
-     ("Wat er staat", "Een warme, persoonlijke website met een aftelklok naar de volgende leverdag, een bestelflow zonder ingewikkeld systeem en eigen foto's van de taart, ‘recht uit de doos, geen stockfoto’. Daaromheen draait hetzelfde e-mail- en loyaltysysteem als bij Le Sorelline: een proefpanel met persoonlijke verwijslinks en geautomatiseerde e-mails."),
+     ("Waarom een eigen merk", "Taartlab is mijn proeftuin. Een klein merk waarmee ik alles zelf doorloop wat ik ook voor klanten doe: de naam en de toon, de website, de foto's, het bestellen en de klantbinding. Wat werkt, neem ik mee naar opdrachtgevers."),
+     ("Een taart die je wilt proeven", "Taartlab verkoopt een appeltaart van patisseriekwaliteit, diepgevroren en voorgesneden. De site laat dat zien met eigen foto's in één warme kleurtoon en een taart in een doos die opengaat zodra je hem ziet. Je kiest een halve of hele taart en ziet meteen de punten verdeeld op de taart."),
+     ("Kleine duwtjes, eerlijk gebracht", "De prijs staat per punt, naast wat een punt appeltaart in de lunchroom kost. De halve taart is een lage drempel om te proberen, de hele de voordeligste keuze. Een aftelklok loopt naar de echte besteldeadline, en wie die mist ziet wanneer de volgende levering is."),
+     ("Klanten die terugkomen", "Achter de site draait een eigen systeem: bestellingen, een beheeromgeving met tweestapsverificatie en een digitale stempelkaart. Wie een vriend doorstuurt via WhatsApp, verdient een taartpunt. Reacties van het proefpanel komen alleen op de site met toestemming, met een eerlijk gemiddelde."),
    ],
-   done=[("Naam, tone of voice en visuele stijl", True), ("Website met bestelflow en aftelklok naar de leverdag", True), ("Productfotografie", True), ("Instagram-account", True), ("Mailinglijst en verwijsprogramma in Brevo", True), ("Geautomatiseerde e-mailflows voor proevers en klanten", True)],
+   done=[("Naam, tone of voice en visuele stijl", True), ("Website met taartkiezer en prijs per punt", True), ("Productfotografie in één kleurtoon", True), ("Eigen bestelsysteem met betaalverzoek en beheer", True), ("Digitale stempelkaart en doorstuurbeloning", True), ("Proefpanel en Google-reviews", True), ("Pagina voor bestellingen op het werk", True), ("E-mailflows, structured data en sitemap", True)],
    links=[("Bekijk taartlab.nl", "https://taartlab.nl")],
+   gallery=[], quote=None, nxt="schoonheid-in-stijl"),
+ "schoonheid-in-stijl": dict(
+   title=["Schoonheid", "in Stijl."], kicker="Huidverzorgingsspecialist · Oosterhout",
+   meta=[("Opdrachtgever", "Schoonheid in Stijl"), ("Plaats", "Oosterhout"), ("Disciplines", "Website, prijslijst, SEO, hosting"), ("Jaar", "2026"), ("Status", "Live")],
+   cover=("web", ["/assets/img/work/schoonheid-site.webp"], "De nieuwe website van Schoonheid in Stijl op een telefoon"),
+   blocks=[
+     ("De vraag", "Ik bouwde eerder de WordPress-site van Anke Wiertz. Elke update kon iets breken: plugins die ineens niet meer werkten, een contactformulier dat stopte. Dat kostte haar en mij steeds tijd en geld. En haar behandelingen en prijzen stonden verspreid over 28 losse pagina's."),
+     ("De oplossing", "Een handgebouwde site zonder plugins of database, dus ook zonder updates die iets kunnen breken. De homepage laat de werkwijze in vier stappen zien, alle behandelingen met duur en prijs in drie tabbladen, en een afspraakformulier dat een WhatsApp-bericht klaarzet. Vijf behandelpagina's met veelgestelde vragen zorgen dat Google haar blijft vinden."),
+     ("De verhuizing", "Alle oude adressen sturen door naar de juiste nieuwe pagina, zodat de plek in Google behouden blijft. Spam-adressen van de oude site geven netjes aan dat ze niet meer bestaan. Site en domein draaien nu op mijn eigen hosting, met een beveiligd certificaat."),
+   ],
+   done=[("Eén heldere site met vijf behandelpagina's in plaats van 28 pagina's", True), ("Alle behandelingen met duur en prijs in tabbladen", True), ("Afspraakformulier dat een WhatsApp-bericht opstelt", True), ("Open/gesloten-status en actiebalk op mobiel", True), ("Doorverwijzingen voor 21 oude adressen", True), ("Structured data, sitemap en veelgestelde vragen", True), ("Verhuizing van hosting en domein", True)],
+   links=[("Bekijk schoonheidinstijl.nl", "https://www.schoonheidinstijl.nl")],
    gallery=[], quote=None, nxt="stilte"),
  "stilte": dict(
    title=["Stilte."], kicker="App in ontwikkeling",
@@ -539,7 +559,7 @@ def case_pages():
         elif kind == "web": cover = f'<figure class="cs-cover web {slug} rv">' + "".join(f'<img src="{s}" alt="{e(alt)}">' for s in src) + '</figure>'
         else: cover = f'<figure class="cs-cover type rv" aria-hidden="true"><span>{src}</span></figure>'
         blocks = "".join(f'<div class="rv"><h2 class="d3">{t}</h2></div><div class="rv"><p>{p}</p></div>' for t, p in c["blocks"])
-        done = "".join(f'<li class="{"" if ok else "open"}">{t}{"" if ok else " <span class=\"mono cu\">· in ontwikkeling</span>"}</li>' for t, ok in c["done"])
+        done = "".join(f'<li class="{"" if ok is True else "open"}">{t}{"" if ok is True else " <span class=\"mono cu\">· " + (ok if isinstance(ok, str) else "in ontwikkeling") + "</span>"}</li>' for t, ok in c["done"])
         links = "".join(f'<a class="btn ghost" href="{u}" target="_blank" rel="noopener">{t} {ARROW}</a> ' for t, u in c["links"])
         gal = ""
         if c["gallery"]:
